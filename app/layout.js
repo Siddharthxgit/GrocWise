@@ -4,8 +4,8 @@ import "./globals.css";
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "ClickCompare",
-  description: "Compare grocery prices across quick-commerce apps.",
+  title: "GrocMatch: Compare smarter. Save on every basket.",
+  description: "Compare grocery prices across Blinkit, Zepto, Instamart and more.",
 };
 
 export default function RootLayout({ children }) {

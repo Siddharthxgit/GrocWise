@@ -12,7 +12,9 @@ function unitPrice({ qty, unit }, price) {
 export default function Store() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() =>
+    typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("q") ?? ""
+  );
   const [category, setCategory] = useState("All");
   const [basket, setBasket] = useState({});
 
@@ -104,7 +106,7 @@ export default function Store() {
         </div>
       </section>
 
-      <aside className="h-fit rounded-xl bg-[#123c2b] p-4 text-white lg:sticky lg:top-4">
+      <aside id="basket" className="h-fit rounded-xl bg-[#123c2b] p-4 text-white lg:sticky lg:top-4">
         <h2 className="text-xl font-bold">Your basket</h2>
         {items.length === 0 ? (
           <p className="mt-2 text-sm">Add products to see which app costs least for all of them.</p>
